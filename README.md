@@ -1,6 +1,6 @@
-# Architecture MPLS L3VPN Multi-Sites & Automatisation Ansible
+# Architecture MPLS L3VPN & BGP Multi-Sites (MP-iBGP / eBGP) — Automatisation Ansible
 
-Ce dépôt présente la conception, le déploiement et l'automatisation avec **Ansible** d'une architecture **MPLS L3VPN** (`AS 65000`) interconnectant trois agences distantes (**Rabat**, **Tanger** et **Casablanca**), avec un plan de gestion Out-of-Band (OOB) centralisé depuis `admin-othman`.
+Ce dépôt présente la conception, le déploiement et l'automatisation avec **Ansible** d'une architecture **MPLS L3VPN** (`AS 65000`) reposant sur **MP-iBGP (VPNv4)** et **eBGP (PE ↔ CE)** pour interconnecter trois agences distantes (**Rabat**, **Tanger** et **Casablanca**), avec un plan de gestion Out-of-Band (OOB) centralisé depuis `admin-othman` et une validation des flux via **Wireshark**.
 
 ![Architecture MPLS L3VPN Multi-Sites](images/architecture.png)
 
