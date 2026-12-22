@@ -1,0 +1,25 @@
+---
+- name: Redistribute BGP into OSPF 1 on CEs so R-* learn 192.168.99.0/24
+  hosts: ce
+  gather_facts: no
+  tasks:
+    - name: Redistribute BGP 65001 on CE-RBT (PE1)
+      cisco.ios.ios_config:
+        parents: router ospf 1
+        lines:
+          - redistribute bgp 65001 subnets
+      when: inventory_hostname == 'CE-RBT'
+
+    - name: Redistribute BGP 65002 on CE-TNG (PE2)
+      cisco.ios.ios_config:
+        parents: router ospf 1
+        lines:
+          - redistribute bgp 65002 subnets
+      when: inventory_hostname == 'CE-TNG'
+
+    - name: Redistribute BGP 65003 on CE-CASA (PE3)
+      cisco.ios.ios_config:
+        parents: router ospf 1
+        lines:
+          - redistribute bgp 65003 subnets
+      when: inventory_hostname == 'CE-CASA'

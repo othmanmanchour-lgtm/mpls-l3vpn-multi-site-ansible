@@ -1,0 +1,31 @@
+---
+- name: Configure Route Leaking between Global (MGMT) and VRF CLIENT_A
+  hosts: pe
+  gather_facts: no
+  tasks:
+    - name: Add static route leak on PE1 (Rabat CE)
+      cisco.ios.ios_config:
+        lines:
+          - ip route 10.20.1.1 255.255.255.255 Ethernet0/0 172.16.1.2
+          - ip route vrf CLIENT_A 192.168.99.0 255.255.255.0 10.2.14.2 global
+      when: inventory_hostname == 'PE1'
+
+    - name: Add static route leak on PE2 (Casa CE)
+      cisco.ios.ios_config:
+        lines:
+          - ip route 10.20.2.1 255.255.255.255 Ethernet0/0 172.16.2.2
+          - ip route vrf CLIENT_A 192.168.99.0 255.255.255.0 10.2.21.2 global
+      when: inventory_hostname == 'PE2'
+
+    - name: Add static route leak on PE3 (Tanger CE)
+      cisco.ios.ios_config:
+        lines:
+          - ip route 10.20.3.1 255.255.255.255 Ethernet0/0 172.16.3.2
+          - ip route vrf CLIENT_A 192.168.99.0 255.255.255.0 10.2.34.2 global
+      when: inventory_hostname == 'PE3'
+
+    - name: Redistribute leaked static routes into OSPF (so P1 learns 10.20.x.1)
+      cisco.ios.ios_config:
+        parents: router ospf 1
+        lines:
+          - redistribute static subnets

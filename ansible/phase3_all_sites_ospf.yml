@@ -1,0 +1,115 @@
+---
+- name: Configure Interfaces and OSPF Area 0 for RABAT, CASA, and TNG sites
+  hosts: rabat:casa:tng
+  gather_facts: no
+  vars:
+    site_configs:
+      # --- SITE RABAT ---
+      CE-RBT:
+        router_id: "10.20.1.1"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.1.1", mask: "255.255.255.255" }
+          - { name: "Ethernet0/0", ip: "10.0.11.1", mask: "255.255.255.252" }
+          - { name: "Ethernet0/1", ip: "10.0.12.1", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.1.1 0.0.0.0 area 0"
+          - "network 10.0.11.0 0.0.0.3 area 0"
+          - "network 10.0.12.0 0.0.0.3 area 0"
+      R-RBT-1:
+        router_id: "10.20.1.2"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.1.2", mask: "255.255.255.255" }
+          - { name: "Ethernet0/1", ip: "10.0.11.2", mask: "255.255.255.252" }
+          - { name: "Ethernet0/0", ip: "10.0.14.1", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.1.2 0.0.0.0 area 0"
+          - "network 10.0.11.0 0.0.0.3 area 0"
+          - "network 10.0.14.0 0.0.0.3 area 0"
+      R-RBT-2:
+        router_id: "10.20.1.3"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.1.3", mask: "255.255.255.255" }
+          - { name: "Ethernet0/1", ip: "10.0.12.2", mask: "255.255.255.252" }
+          - { name: "Ethernet0/0", ip: "10.0.14.2", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.1.3 0.0.0.0 area 0"
+          - "network 10.0.12.0 0.0.0.3 area 0"
+          - "network 10.0.14.0 0.0.0.3 area 0"
+
+      # --- SITE CASA ---
+      CE-CASA:
+        router_id: "10.20.2.1"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.2.1", mask: "255.255.255.255" }
+          - { name: "Ethernet0/0", ip: "10.0.21.1", mask: "255.255.255.252" }
+          - { name: "Ethernet0/1", ip: "10.0.22.1", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.2.1 0.0.0.0 area 0"
+          - "network 10.0.21.0 0.0.0.3 area 0"
+          - "network 10.0.22.0 0.0.0.3 area 0"
+      R-CASA-1:
+        router_id: "10.20.2.2"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.2.2", mask: "255.255.255.255" }
+          - { name: "Ethernet0/1", ip: "10.0.21.2", mask: "255.255.255.252" }
+          - { name: "Ethernet0/0", ip: "10.0.24.1", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.2.2 0.0.0.0 area 0"
+          - "network 10.0.21.0 0.0.0.3 area 0"
+          - "network 10.0.24.0 0.0.0.3 area 0"
+      R-CASA-2:
+        router_id: "10.20.2.3"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.2.3", mask: "255.255.255.255" }
+          - { name: "Ethernet0/1", ip: "10.0.22.2", mask: "255.255.255.252" }
+          - { name: "Ethernet0/0", ip: "10.0.24.2", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.2.3 0.0.0.0 area 0"
+          - "network 10.0.22.0 0.0.0.3 area 0"
+          - "network 10.0.24.0 0.0.0.3 area 0"
+
+      # --- SITE TNG ---
+      CE-TNG:
+        router_id: "10.20.3.1"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.3.1", mask: "255.255.255.255" }
+          - { name: "Ethernet0/0", ip: "10.0.31.1", mask: "255.255.255.252" }
+          - { name: "Ethernet0/1", ip: "10.0.32.1", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.3.1 0.0.0.0 area 0"
+          - "network 10.0.31.0 0.0.0.3 area 0"
+          - "network 10.0.32.0 0.0.0.3 area 0"
+      R-TNG-1:
+        router_id: "10.20.3.2"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.3.2", mask: "255.255.255.255" }
+          - { name: "Ethernet0/1", ip: "10.0.31.2", mask: "255.255.255.252" }
+          - { name: "Ethernet0/0", ip: "10.0.34.1", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.3.2 0.0.0.0 area 0"
+          - "network 10.0.31.0 0.0.0.3 area 0"
+          - "network 10.0.34.0 0.0.0.3 area 0"
+      R-TNG-2:
+        router_id: "10.20.3.3"
+        interfaces:
+          - { name: "Loopback0", ip: "10.20.3.3", mask: "255.255.255.255" }
+          - { name: "Ethernet0/1", ip: "10.0.32.2", mask: "255.255.255.252" }
+          - { name: "Ethernet0/0", ip: "10.0.34.2", mask: "255.255.255.252" }
+        ospf_networks:
+          - "network 10.20.3.3 0.0.0.0 area 0"
+          - "network 10.0.32.0 0.0.0.3 area 0"
+          - "network 10.0.34.0 0.0.0.3 area 0"
+
+  tasks:
+    - name: Configure interfaces and Loopback0
+      cisco.ios.ios_config:
+        lines:
+          - "ip address {{ item.ip }} {{ item.mask }}"
+          - no shutdown
+        parents: "interface {{ item.name }}"
+      loop: "{{ site_configs[inventory_hostname].interfaces }}"
+
+    - name: Configure OSPF Area 0
+      cisco.ios.ios_config:
+        lines: "{{ ['router-id ' + site_configs[inventory_hostname].router_id] + site_configs[inventory_hostname].ospf_networks }}"
+        parents: "router ospf 1"

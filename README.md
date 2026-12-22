@@ -1,0 +1,29 @@
+# Architecture MPLS L3VPN Multi-Sites & Automatisation Ansible
+
+Ce dépôt présente la conception, le déploiement et l'automatisation avec **Ansible** d'une architecture **MPLS L3VPN** (`AS 65000`) interconnectant trois agences distantes (**Rabat**, **Tanger** et **Casablanca**), avec un plan de gestion Out-of-Band (OOB) centralisé depuis `admin-othman`.
+
+![Architecture MPLS L3VPN Multi-Sites](images/architecture.png)
+
+## 1. Architecture & Sites
+
+| Zone / Site | AS BGP | Routeur PE | Routeur CE | Lien PE ↔ CE | Réseaux internes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Backbone MPLS** | `65000` | `PE1`, `PE2`, `PE3` | — | — | `10.1.x.0/30`, `10.2.x.0/30` |
+| **Agence Rabat** | `65001` | `PE1` | `CE-RBT` | `172.16.1.0/30` | `10.0.12.0/30`, `10.0.13.0/30`, `10.0.23.0/30` |
+| **Agence Tanger** | `65002` | `PE2` | `CE-TNG` | `172.16.2.0/30` | `10.0.31.0/30`, `10.0.32.0/30`, `10.0.34.0/30` |
+| **Agence Casablanca** | `65003` | `PE3` | `CE-CASA` | `172.16.3.0/30` | `10.0.21.0/30`, `10.0.22.0/30`, `10.0.24.0/30` |
+| **Management (OOB)** | — | Connecté à `P1` (`e1/0`) | — | — | `192.168.99.0/24` |
+
+## 2. Protocoles & Design Réseau
+
+* **Underlay Backbone (`AS 65000`) :** OSPF global + **MPLS / LDP**.
+* **Control Plane VPN :** `VRF CLIENT_A` et **MP-iBGP (VPNv4)** entre `PE1`, `PE2` et `PE3`.
+* **PE ↔ CE :** Sessions **eBGP** (`65001`, `65002`, `65003`).
+* **LAN Agences :** `OSPF 1` isolé par agence avec redistribution `OSPF ↔ BGP` sur chaque `CE`.
+* **Management (Route Leaking) :** Routes statiques en table globale sur les PE redistribuées dans l'OSPF backbone pour l'accès SSH/Ansible depuis `admin-othman`.
+
+## 3. Structure du Dépôt
+
+* `ansible/` : Playbooks Ansible + `hosts.ini.example`.
+* `backups/` : Sauvegardes des configurations des routeurs.
+* `images/` : Schéma d'architecture et captures de validation.

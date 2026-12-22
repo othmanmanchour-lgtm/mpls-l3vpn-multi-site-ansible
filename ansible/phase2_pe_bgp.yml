@@ -1,0 +1,39 @@
+---
+- name: Configure VRF and MP-BGP VPNv4 on PE routers
+  hosts: pe
+  gather_facts: no
+  tasks:
+    - name: Create VRF CLIENT_A
+      cisco.ios.ios_config:
+        lines:
+          - rd 65000:100
+          - route-target export 65000:100
+          - route-target import 65000:100
+        parents: ip vrf CLIENT_A
+
+    - name: Configure MP-BGP VPNv4 Full-Mesh (AS 65000)
+      cisco.ios.ios_config:
+        lines:
+          - bgp log-neighbor-changes
+          - no bgp default ipv4-unicast
+          - neighbor 10.10.10.1 remote-as 65000
+          - neighbor 10.10.10.1 update-source Loopback0
+          - neighbor 10.10.10.2 remote-as 65000
+          - neighbor 10.10.10.2 update-source Loopback0
+          - neighbor 10.10.10.3 remote-as 65000
+          - neighbor 10.10.10.3 update-source Loopback0
+        parents: router bgp 65000
+      when: inventory_hostname in ['PE1', 'PE2', 'PE3']
+
+    - name: Activate VPNv4 Address Family
+      cisco.ios.ios_config:
+        lines:
+          - neighbor 10.10.10.1 activate
+          - neighbor 10.10.10.1 send-community extended
+          - neighbor 10.10.10.2 activate
+          - neighbor 10.10.10.2 send-community extended
+          - neighbor 10.10.10.3 activate
+          - neighbor 10.10.10.3 send-community extended
+        parents:
+          - router bgp 65000
+          - address-family vpnv4

@@ -1,0 +1,14 @@
+---
+- name: Backup running-config of all network devices
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Save running-config to file
+      cisco.ios.ios_command:
+        commands: show running-config
+      register: config_out
+
+    - name: Write config to local disk
+      ansible.builtin.copy:
+        content: "{{ config_out.stdout[0] }}"
+        dest: "/data/backups/{{ inventory_hostname }}.cfg"

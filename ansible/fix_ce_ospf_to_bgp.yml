@@ -1,0 +1,25 @@
+---
+- name: Redistribute OSPF 1 into BGP on CEs for site-to-site reachability
+  hosts: ce
+  gather_facts: no
+  tasks:
+    - name: Redistribute OSPF 1 into BGP 65001 on CE-RBT
+      cisco.ios.ios_config:
+        parents: router bgp 65001
+        lines:
+          - redistribute ospf 1 match internal external 1 external 2
+      when: inventory_hostname == 'CE-RBT'
+
+    - name: Redistribute OSPF 1 into BGP 65002 on CE-TNG
+      cisco.ios.ios_config:
+        parents: router bgp 65002
+        lines:
+          - redistribute ospf 1 match internal external 1 external 2
+      when: inventory_hostname == 'CE-TNG'
+
+    - name: Redistribute OSPF 1 into BGP 65003 on CE-CASA
+      cisco.ios.ios_config:
+        parents: router bgp 65003
+        lines:
+          - redistribute ospf 1 match internal external 1 external 2
+      when: inventory_hostname == 'CE-CASA'

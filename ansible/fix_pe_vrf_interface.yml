@@ -1,0 +1,19 @@
+---
+- name: Put PE-CE interfaces (Ethernet0/0) inside VRF CLIENT_A
+  hosts: pe
+  gather_facts: no
+  vars:
+    pe_ce_links:
+      PE1: "172.16.1.1"
+      PE2: "172.16.2.1"
+      PE3: "172.16.3.1"
+  tasks:
+    - name: Apply VRF forwarding and IP address on Ethernet0/0
+      cisco.ios.ios_config:
+        lines:
+          - "no ip address"
+          - "ip vrf forwarding CLIENT_A"
+          - "ip address {{ pe_ce_links[inventory_hostname] }} 255.255.255.252"
+          - "no shutdown"
+        parents: "interface Ethernet0/0"
+        match: none

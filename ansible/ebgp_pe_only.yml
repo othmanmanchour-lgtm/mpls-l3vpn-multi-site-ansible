@@ -1,0 +1,25 @@
+---
+- name: Configure eBGP on PE routers inside VRF CLIENT_A
+  hosts: pe
+  gather_facts: no
+  vars:
+    pe_ce_ebgp:
+      PE1:
+        ce_ip: "172.16.1.2"
+        ce_as: "65001"
+      PE2:
+        ce_ip: "172.16.2.2"
+        ce_as: "65002"
+      PE3:
+        ce_ip: "172.16.3.2"
+        ce_as: "65003"
+  tasks:
+    - name: Add eBGP neighbor inside VRF CLIENT_A
+      cisco.ios.ios_config:
+        lines:
+          - "neighbor {{ pe_ce_ebgp[inventory_hostname].ce_ip }} remote-as {{ pe_ce_ebgp[inventory_hostname].ce_as }}"
+          - "neighbor {{ pe_ce_ebgp[inventory_hostname].ce_ip }} activate"
+          - "redistribute connected"
+        parents:
+          - router bgp 65000
+          - address-family ipv4 vrf CLIENT_A
