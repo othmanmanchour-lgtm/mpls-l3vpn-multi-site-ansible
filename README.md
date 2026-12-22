@@ -36,3 +36,12 @@ Capture effectuée sur le lien **PE3 ↔ P3** lors d'un ping ICMP entre `10.0.21
 - **EtherType :** `0x8847` (*MPLS label switched packet*)
 
 ![Capture Wireshark MPLS L3VPN](images/wireshark-mpls.png)
+
+### Analyse du Control Plane (MP-iBGP VPNv4)
+
+Capture d'un message **`BGP UPDATE`** échangé sur le port TCP `179` entre `10.10.10.1` (PE1) et `10.10.10.3` (PE3), confirmant la signalisation MP-iBGP :
+- **`MP_REACH_NLRI`** : transport des préfixes VPNv4 et des labels VPN associés.
+- **`EXTENDED_COMMUNITIES` (`Route Target: 65000:100`)** : contrôle de l'import/export des routes dans la VRF `CLIENT_A`.
+- **`LOCAL_PREF` :** `100` (attribut iBGP).
+
+![Capture Wireshark MP-iBGP VPNv4](images/wireshark-mpbgp.png)
