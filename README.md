@@ -28,7 +28,8 @@ Ce dépôt présente la conception, le déploiement et l'automatisation avec **A
 * `backups/` : Sauvegardes des configurations des routeurs.
 * `images/` : Schéma d'architecture et captures de validation.
 
-## Validation Wireshark (MPLS L3VPN)
+## 4. Validation Wireshark (MPLS L3VPN)
+### Analyse du Data Plane (Label Stack MPLS)
 
 Capture effectuée sur le lien **PE3 ↔ P3** lors d'un ping ICMP entre `10.0.21.2` et `10.20.3.1`, mettant en évidence l'empilement des labels MPLS (Label Stack) :
 - **Label de transport (LDP) :** `36` (`S = 0`, Bottom of Stack = 0)
