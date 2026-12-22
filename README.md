@@ -45,3 +45,12 @@ Capture d'un message **`BGP UPDATE`** échangé sur le port TCP `179` entre `10.
 - **`LOCAL_PREF` :** `100` (attribut iBGP).
 
 ![Capture Wireshark MP-iBGP VPNv4](images/wireshark-mpbgp.png)
+
+### Analyse du Peering PE ↔ CE (eBGP)
+
+Capture d'un message **`BGP UPDATE`** entre `172.16.3.1` (PE3, `AS 65000`) et `172.16.3.2` (CE-CASA, `AS 65003`), confirmant le fonctionnement d'eBGP :
+- **`TTL = 1`** : comportement par défaut d'eBGP entre voisins directement connectés.
+- **`AS_PATH : 65000`** : ajout de l'AS du backbone MPLS lors de l'annonce vers le routeur client.
+- **`NLRI` (`172.16.3.0/30`) & `NEXT_HOP` (`172.16.3.1`)** : échange de préfixes IPv4 unicast standard (sans label MPLS).
+
+![Capture Wireshark eBGP PE-CE](images/wireshark-ebgp.png)
