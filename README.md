@@ -27,3 +27,12 @@ Ce dépôt présente la conception, le déploiement et l'automatisation avec **A
 * `ansible/` : Playbooks Ansible + `hosts.ini.example`.
 * `backups/` : Sauvegardes des configurations des routeurs.
 * `images/` : Schéma d'architecture et captures de validation.
+
+## Validation Wireshark (MPLS L3VPN)
+
+Capture effectuée sur le lien **PE3 ↔ P3** lors d'un ping ICMP entre `10.0.21.2` et `10.20.3.1`, mettant en évidence l'empilement des labels MPLS (Label Stack) :
+- **Label de transport (LDP) :** `36` (`S = 0`, Bottom of Stack = 0)
+- **Label VPN (MP-iBGP) :** `44` (`S = 1`, Bottom of Stack = 1)
+- **EtherType :** `0x8847` (*MPLS label switched packet*)
+
+![Capture Wireshark MPLS L3VPN](images/wireshark-mpls.png)
